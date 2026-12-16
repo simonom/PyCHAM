@@ -8,7 +8,7 @@ with open("README.md", "r") as fh:
 
 setup(
     name="PyCHAM",
-    version="5.10.0",
+    version="5.10.1",
     author="Simon P. O'Meara, Shuxuan Xu and Ademipo Onanuga",
     author_email="simon.omeara@manchester.ac.uk",
     description="PyCHAM: CHemistry with Aerosol Microphysics in Python",
@@ -26,6 +26,6 @@ setup(
     ],
     python_requires='<=3.10',
     
-# state dependencies for PyCHAM, note that openbabel is installed separately, as described in README
-install_requires=["PyQt6","pickleshare","numpy","backcall","certifi","cycler","decorator","gitpython","ipdb","matplotlib","scipy","xmltodict","requests"]
+# state dependencies for PyCHAM
+install_requires=["PyQt6", "rdkit","pickleshare","numpy","backcall","certifi","cycler","decorator","gitpython","ipdb","matplotlib","scipy","xmltodict","requests"]
 )

@@ -52,9 +52,9 @@ mass_trans_coeff = (1./75.)*(D_ig/D_C10H16O8iso1)
 eff_abs_wall_massC = 1.e-2
 chem_scheme_markers = {, RO2, +, C(ind_, ), , &, , , :, }, ;, 
 # set the vapour pressure estimation method for nonHOMs
-nonHOMs_vp_method = EVAPORATION
+nonHOMs_vp_method = EVAPORATION2
 # set the vapour pressure estimation method for HOMs
-HOMs_vp_method = EVAPORATION
+HOMs_vp_method = EVAPORATION2
 # particle section
 number_size_bins = 6
 seed_name = core
@@ -82,4 +82,3 @@ accom_coeff_user = 1./(1.+np.exp(-((Rp-5.e-9)*1.e8)*100.))
 # of the two smallest size bins, followed by an empty size bin
 lower_part_size = 30.5e-3, 43.5e-3, 56.5e-3, 69.5e-3, 82.5e-3, 82.5e-2, 1.
 space_mode = man
-prop_calc_option = AeroSysPropv0
