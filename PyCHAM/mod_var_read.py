@@ -1258,7 +1258,7 @@ def mod_var_read(self):
 		# is an existing UManSysProp folder
 		if (uman_up == 0): # check for existing umansysprop folder
 			# if no existing folder then force update
-			if not os.path.isdir(self.PyCHAM_path + '/umansysprop'):
+			if not os.path.isdir(self.PyCHAM_path + '/AeroSysProp'):
 				uman_up = 1
 		# -------------------------------------------
 		
@@ -1305,7 +1305,7 @@ def mod_var_read(self):
 				e_field, ser_H2O, 
 				wat_hist, drh_str, 
 				erh_str, z_prt_coeff]
-
+		
 		# the file to be used for pickling
 		with open(input_by_sim, 'wb') as pk: 
 			pickle.dump(list_vars, pk) # pickle

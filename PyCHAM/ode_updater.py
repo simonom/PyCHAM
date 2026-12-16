@@ -709,6 +709,7 @@ def ode_updater(y, H2Oi,
  					rw_indx, N_perbin, 
 					jac_part_H2O_indx, H2Oi, self)
 					
+					
 					# if gas-phase concentration of water is due to stay
 					# constant, then ensure any numerical drift has not affected 
 					# its concentration (not only numerical drift can perturb a
@@ -818,11 +819,10 @@ def ode_updater(y, H2Oi,
 				# water gas-particle partitioning not 
 				# solved separately
 				self.odsw_flag = 0
-			
+		
 			# model component concentration changes to 
 			# get new concentrations molecules/cm^3 (air))
 			try:
-				
 				[y, res_t] = ode_solv.ode_solv(y, tnew, rrc,
 				Cinfl_now, rowvalsn, colptrsn, num_comp, 
 				num_sb, act_coeff,

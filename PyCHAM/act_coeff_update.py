@@ -38,7 +38,7 @@ def ac_up(y, H2Oi, RH0, TEMP, wat_hist, act_coeff, num_comp, num_asb):
 	#	integration step (fraction (0-1))
 	# TEMP - temperature inside chamber now (K)
 	# wat_hist - flag for history of water (0 if dried and therefore 
-	#	depends on deliquescence relative humidity, 1if wet 
+	#	depends on deliquescence relative humidity, 1 if wet 
 	#	and therefore dependent on efflorescence relative humidity)
 	# act_coeff - original activity coefficients (fraction)
 	# num_comp - number of components
@@ -72,6 +72,7 @@ def ac_up(y, H2Oi, RH0, TEMP, wat_hist, act_coeff, num_comp, num_asb):
 			if (RHn >= DRH):
 				act_coeff[:, H2Oi] = 1.
 				wat_hist = 1
+			
 		# if history of relative humidity is above the deliquescence RH
 		if (wat_hist == 1):
 			# efflorescence relative humidity at this temperature

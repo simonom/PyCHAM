@@ -9,7 +9,17 @@
 # file containing the photolysis rates. These example
 # photolysis rates are from spectral analysis of
 # Manchester Aerosol Chamber lights, combined
-# with the Mainz database. The photolysis rates
+# with the Mainz database. The photolysis rates file
+# has a first row showing the corresponding time
+# through the simulation in s. The J values of each 
+# photolysis channel are given in ascending order 
+# of photolysis channel index in lower rows. For
+# example, as of September 2026, the MCMv3.3.1
+# contains 56 photolysis channels, so the 
+# corresponding table would contain 56 rows beneath
+# the time row 
+# (https://www.mcm.york.ac.uk/MCM/rates/photolysis).
+# The example photolysis rates
 # file contains a change of photolysis with time,
 # starting with the full intensity of lights,
 # followed by a change to half intensity after

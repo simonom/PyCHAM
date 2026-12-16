@@ -18,7 +18,7 @@
 # They don't say what the shielding on the UV lamps is, but in extended data fig 6 they say that 
 # 9/15 of alpha-pinene reacts with O3 and 6/15 of alpha-pinene reacts with OH, so
 # they can be used (by tracking the alpha-pinene change tendency) to tune the UV transmission
-# factor. However, it was found that the 9/15 ration was achieved using an OH background
+# factor. However, it was found that the 9/15 ratio was achieved using an OH background
 # reactivity (contained in chemical scheme) comparable to that given in Baker et al. 2024 when
 # zero UVC light was allowd in.
 # Note that the SMILES for PRAM species that are present in the xml file were made
@@ -48,16 +48,15 @@
 # The seed dissociation constant for ammonium sulphate is tuned to give SOA
 # agreement with Roldin simulations, since ADCHEM had an unkown estimation of ammonium sulphate
 # dissociation
-res_file_name = /Users/user/Library/CloudStorage/OneDrive-TheUniversityofManchester/SOAPRA/papers/vapour_pressure_sensitivity/PyCHAM_outputs/JPAC_apinene_seed_SIMPOL_newVP
-chem_sch_name = MCM_PRAMAP_scheme.kpp
-xml_name = MCM_PRAM_xml.xml
-# 6.3e4
-total_model_time = 6.3e4
-update_step = 3.15e1
-recording_time_step = 6.3e2
+res_file_name = /Users/user/Library/CloudStorage/OneDrive-TheUniversityofManchester/SOAPRA/papers/vapour_pressure_sensitivity/PyCHAM_outputs/Ehn2014/JPAC_apinene_seed_EVAPORATIONnew_mowalln
+chem_sch_name = /Users/user/Library/CloudStorage/OneDrive-TheUniversityofManchester/GitHub/PyCHAM/PyCHAM/output/VPestmeth_paper_OMeara_et_al_2027/Garmash2020/AP_BZ_MCM_PRAMAP_autoAPRAMBZ_scheme.dat
+xml_name = /Users/user/Library/CloudStorage/OneDrive-TheUniversityofManchester/GitHub/PyCHAM/PyCHAM/output/VPestmeth_paper_OMeara_et_al_2027/Garmash2020/MCM_PRAM_autoAPRAMfw_xml_corrected.xml
+total_model_time = 135000.0
+update_step = 3.6e2
+recording_time_step = 6.2e2
 temperature = 289.15
 tempt = 0.
-p_init = 101325.0
+p_init = 101825.0
 rh = 0.63
 rht = 0
 light_status = 1
@@ -67,9 +66,7 @@ tf_UVC = 0.00
 tf_UVCt = 0
 # initial concentrations of components (ppb)
 Comp0 = APINENE, O3, NO, NO2, SO2, CO
-C0 = 19.0, 83., 1.e-4, 1.e-3, 1.e-2, 1. 
-#C0 = /Users/user/Library/CloudStorage/OneDrive-TheUniversityofManchester/SOAPRA/EMEP/#PyCHAM_outputs/Ehn2014/JPAC_apinene_seed_SIMPOLnonHOM_SIMPOLHOM5
-const_comp = H2O, NO, NO2, SO2, CO
+C0 = 19.0, 83., 1.e-4, 1.e-3, 1.e-2, 1.
 # Table D in extended data figure 6 of Ehn et al. 2014
 # says there was a constant influx of 34 ppb of 
 # alpha-pinene, which is converted to ppb/s here by
@@ -82,43 +79,40 @@ Cinfl = 4181.0; 0.0129; 0.034; 3.7e-07; 3.7e-07; 3.7e-06; 3.7e-04
 # residence time of 45 minutes
 dil_fac = 0.000370
 wall_on = 1
-# particle deposition to wall
-Grad_pre_inflect = 1.
-Grad_post_inflect = 1.
-Rate_at_inflect = 1.e-5
-McMurry_flag = 0
+ChamSA = 7.54
+part_charge_num = 1.25
+elec_field = 0.
+McMurry_flag = 1
 # gas-wall partitioning
 # 1.1e-2 /s for all species from Ehn et al. 2013
 # (1./75.)*(D_ig/D_C10H16O8iso1) from Roldin et al. 2019 (Eq. 1 of Methods 
 # (https://doi.org/10.1038/s41467-019-12338-8))
 mass_trans_coeff = (1./75.)*(D_ig/D_C10H16O8iso1)
 # once these components go to wall do not allow evaporation from wall
-vol_Comp = PRAMcsmon_wall1, PRAMcsacc_wall1, PRAMpr_wall1, C20H30O17
-volP = 0., 0., 0., 0.
-eff_abs_wall_massC = 1.e-3
+# PRAMcsmon_wall1, PRAMcsacc_wall1, PRAMpr_wall1, C20H30O17
+#vol_Comp = all_<3.e-3_wall1
+#volP = 0., 0., 0., 0.
+eff_abs_wall_massC = 1.e-2
 chem_scheme_markers = {, RO2, +, C(ind_, ), , &, , , :, }, ;, 
 # set the vapour pressure estimation method for nonHOMs
-nonHOMs_vp_method = SIMPOL
+nonHOMs_vp_method = EVAPORATION3
 # set the vapour pressure estimation method for HOMs
-HOMs_vp_method = SIMPOL
+HOMs_vp_method = EVAPORATION3
 # only need to use the below variables for the seeded case
 number_size_bins = 6
-seed_name = C20H30O17, core
-seedx = 1., 0., 0., 0., 0., 0.; 0., 0., 0., 0., 0., 0.: 1., 0., 0., 0., 0., 0.; 0., 0., 0., 0.,     0., 0.: 0., 0., 0., 0., 0., 0.;0., 0., 0., 1., 0., 0.: 0., 0., 0., 0., 0., 0.;0., 0., 0., 1., 0., 0.: 0., 0., 0., 0., 0., 0.;0., 0., 0., 1., 0., 0.: 0., 0., 0., 0., 0., 0.;0., 0., 0., 1., 0., 0.: 0., 0., 0., 0., 0., 0.;0., 0., 0., 1., 0., 0.: 0., 0., 0., 0., 0., 0.;0., 0., 0., 1., 0., 0.: 0., 0., 0., 0., 0., 0.;0., 0., 0., 1., 0., 0.: 0., 0., 0., 0., 0., 0.;0., 0., 0., 1., 0., 0.: 0., 0., 0., 0., 0., 0.;0., 0., 0., 1., 0., 0.: 0., 0., 0., 0., 0., 0.;0., 0., 0., 1., 0., 0.: 0., 0., 0., 0., 0., 0.;0., 0., 0., 1., 0., 0.: 0., 0., 0., 0., 0., 0.;0., 0., 0., 1., 0., 0.: 0., 0., 0., 0., 0., 0.;0., 0., 0., 1., 0., 0.: 0., 0., 0., 0., 0., 0.;0., 0., 0., 1., 0., 0.
-pconc = 4.e7, 0., 0., 0., 0., 0.; 2.e4, 0., 0., 0., 0., 0.; 0., 0., 0., 11., 0., 0.; 0., 0., 0., 12., 0., 0.; 0., 0., 0., 13., 0., 0.; 0., 0., 0., 14., 0., 0. ; 0., 0., 0., 15., 0., 0. ; 0., 0., 0., 16., 0., 0.; 0., 0., 0., 17., 0., 0.; 0., 0., 0., 18., 0., 0.; 0., 0., 0., 19., 0., 0.;0., 0., 0., 20., 0., 0.; 0., 0., 0., 21., 0., 0.; 0., 0., 0., 22., 0., 0.; 0., 0., 0., 23., 0., 0.; 0., 0., 0., 24., 0., 0.
-pconct = 0.; 0.1; 10800.0; 14400.0; 18000.; 21600.; 25200.;28800.;32400.;36000.;39600.;43200.;46800.;50400.;54000.;57600.
-pcont = 0;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1
+seed_name = core
+pconc = 0., 0., 0., 0., 0., 0.; 0., 0., 0., 0., 0., 0.; 0., 0., 0., 7., 0., 0.; 0., 0., 0., 8., 0., 0.; 0., 0., 0., 9., 0., 0.; 0., 0., 0., 10., 0., 0. ; 0., 0., 0., 11., 0., 0. ; 0., 0., 0., 12., 0., 0.; 0., 0., 0., 13., 0., 0.; 0., 0., 0., 14., 0., 0.; 0., 0., 0., 15., 0., 0.;0., 0., 0., 16., 0., 0.; 0., 0., 0., 17., 0., 0.; 0., 0., 0., 18., 0., 0.; 0., 0., 0., 19., 0., 0.; 0., 0., 0., 20., 0., 0.
+pconct = 0.; 52000.0; 82800.0; 86400.0; 90000.0; 93600.0; 97200.0;100800.0;104400.0;108000.0;111600.0;115200.0;118800.0;122400.0;126000.0;129600.0
+pcont = 1
 mean_rad = 1.5e-3: 2.5e-3: 3.5e-3: 5.e-2: 3.5e-1: 7.5e-1; 1.5e-3: 2.5e-3: 3.5e-3: 5.e-2: 3.5e-1: 7.5e-1; 1.5e-3: 2.5e-3: 3.5e-3: 5.e-2: 3.5e-1: 7.5e-1; 1.5e-3: 2.5e-3: 3.5e-3: 5.e-2: 3.5e-1: 7.5e-1; 1.5e-3: 2.5e-3: 3.5e-3: 5.e-2: 3.5e-1: 7.5e-1; 1.5e-3: 2.5e-3: 3.5e-3: 5.e-2: 3.5e-1: 7.5e-1; 1.5e-3: 2.5e-3: 3.5e-3: 5.e-2: 3.5e-1: 7.5e-1; 1.5e-3: 2.5e-3: 3.5e-3: 5.e-2: 3.5e-1: 7.5e-1; 1.5e-3: 2.5e-3: 3.5e-3: 5.e-2: 3.5e-1: 7.5e-1; 1.5e-3: 2.5e-3: 3.5e-3: 5.e-2: 3.5e-1: 7.5e-1; 1.5e-3: 2.5e-3: 3.5e-3: 5.e-2: 3.5e-1: 7.5e-1; 1.5e-3: 2.5e-3: 3.5e-3: 5.e-2: 3.5e-1: 7.5e-1; 1.5e-3: 2.5e-3: 3.5e-3: 5.e-2: 3.5e-1: 7.5e-1; 1.5e-3: 2.5e-3: 3.5e-3: 5.e-2: 3.5e-1: 7.5e-1; 1.5e-3: 2.5e-3: 3.5e-3: 5.e-2: 3.5e-1: 7.5e-1; 1.5e-3: 2.5e-3: 3.5e-3: 5.e-2: 3.5e-1: 7.5e-1
 std = 1.2: 1.2: 1.2: 1.2: 1.2: 1.2; 1.2: 1.2: 1.2: 1.2: 1.2: 1.2; 1.2: 1.2: 1.2: 1.2: 1.2: 1.2; 1.2: 1.2: 1.2: 1.2: 1.2: 1.2; 1.2: 1.2: 1.2: 1.2: 1.2: 1.2; 1.2: 1.2: 1.2: 1.2: 1.2: 1.2; 1.2: 1.2: 1.2: 1.2: 1.2: 1.2; 1.2: 1.2: 1.2: 1.2: 1.2: 1.2; 1.2: 1.2: 1.2: 1.2: 1.2: 1.2; 1.2: 1.2: 1.2: 1.2: 1.2: 1.2; 1.2: 1.2: 1.2: 1.2: 1.2: 1.2; 1.2: 1.2: 1.2: 1.2: 1.2: 1.2; 1.2: 1.2: 1.2: 1.2: 1.2: 1.2; 1.2: 1.2: 1.2: 1.2: 1.2: 1.2; 1.2: 1.2: 1.2: 1.2: 1.2: 1.2; 1.2: 1.2: 1.2: 1.2: 1.2: 1.2
 Vwat_inc = 0
 seed_eq_wat = 0
-seed_diss = 1., 3.e-6
-nonseed_diss_wrtw = 0.
-seed_diss_wrtw = 3.
-H2O_diss_wrtorg = 0.
-ppartit_cutoff = 1.e-2
+seed_diss = 1.e-4
+H2O_hist = 0
+drh_ft = 0.80
+#ppartit_cutoff = 1.e-2
 accom_coeff_comp = all
 accom_coeff_user = 1./(1.+np.exp(-((Rp-5.e-9)*1.e8)*100.))
 lower_part_size = 1.e-3, 2.e-3, 3.e-3, 4.e-3, 1.e-1, 5.e-1, 1.
 space_mode = man
-prop_calc_option = AeroSysPropv1

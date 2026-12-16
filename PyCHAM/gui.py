@@ -4919,11 +4919,11 @@ class PyCHAM(QWidget):
 		# get values to check from drop down button
 		input_check_text = self.b80s.currentText() # drop down selection
 
-		if (input_check_text == 'Photolysis Rates'):
+		if (input_check_text == 'Photolysis rates'):
 			import plotter_simulate_tab
 			plotter_simulate_tab.plotter_taf(self)
 
-		if (input_check_text == 'Particle Number Size Distributions'):
+		if (input_check_text == 'Particle number size distributions'):
 			import plotter_nsd # for plotting supplied number size distributions
 		
 			# path for pickle file

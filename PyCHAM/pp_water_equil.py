@@ -415,19 +415,11 @@ def pp_water_equil(H2Ogc, yn, seedx_now, num_asb, y_mm, R_gas,
 		
 		seed_cnt = 0 # count on seed components
 
-		# only consider seed components with non-zero
-		# mole fractions now, summed across size bins
-		nz_seed_comp = np.squeeze(np.sum(seedx_now, axis=1)) > 0.
-
-		# keep just the non-zero seed component mole fractions
-		seedx_now = seedx_now[nz_seed_comp, :]
-
 		# concentration of particle-phase seed 
 		# components in all size bin
 		# loop through indices of seed 
 		# components
-		for ci in seedi_here[nz_seed_comp]: 
-			
+		for ci in seedi_here: 
 			# concentration per size bins (# molecules/cm^3)
 			yn[ci:(num_comp*(num_asb-1)+ci)+1:
 			num_comp] = tmc*(seedx_now[seed_cnt, :])

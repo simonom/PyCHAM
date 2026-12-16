@@ -1,6 +1,6 @@
 ##########################################################################################
 #                                                                                        #
-#    Copyright (C) 2018-2024 Simon O'Meara : simon.omeara@manchester.ac.uk               #
+#    Copyright (C) 2018-2026 Simon O'Meara : simon.omeara@manchester.ac.uk               #
 #                                                                                        #
 #    All Rights Reserved.                                                                #
 #    This file is part of PyCHAM                                                         #
@@ -26,7 +26,7 @@ import datetime
 
 # define function
 def write_hyst_eq(drh_str, erh_str, self):
-
+	
 	# inputs: ----------------------------------------------
 	# drh_str - string from user inputs describing 
 	#	deliquescence RH (fraction 0-1) as function of temperature (K)
@@ -38,7 +38,7 @@ def write_hyst_eq(drh_str, erh_str, self):
 	f = open(str(self.PyCHAM_path + '/PyCHAM/hyst_eq.py'), mode='w')
 	f.write('##########################################################################\n')
 	f.write('#                                                                                        #\n')
-	f.write('#    Copyright (C) 2018-2024 Simon O\'Meara : simon.omeara@manchester.ac.uk               #\n')
+	f.write('#    Copyright (C) 2018-2026 Simon O\'Meara : simon.omeara@manchester.ac.uk               #\n')
 	f.write('#                                                                                        #\n')
 	f.write('#    All Rights Reserved.                                                                #\n')
 	f.write('#    This file is part of PyCHAM                                                         #\n')

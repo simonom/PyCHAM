@@ -107,7 +107,7 @@ def prop_calc(H2Oi, num_comp, vol_Comp,
 		# (ensures ascending temperatures)
 		file_list = sorted(os.listdir(load_path))
 
-		# prepare to hold reference vapour pressures (molecules/cm3),
+		# prepare to hold reference vapour pressures (molecules/cm^3),
 		# temperatures in rows and components in columns
 		ref_vp_molecpcc = np.zeros((0, num_comp))
 
@@ -140,7 +140,7 @@ def prop_calc(H2Oi, num_comp, vol_Comp,
 			fcnt += 1 # count on valid files			
 
 		# create cubic spline functions for all vapour pressures
-		# (molecules/cm3) as a function of temperature
+		# (molecules/cm^3) as a function of temperature
 		# note that scipy.CubicSpline function gave negative values,
 		# so used linear interpolation (np.interp) instead
 		
@@ -188,21 +188,16 @@ def prop_calc(H2Oi, num_comp, vol_Comp,
 		Repo.clone_from(git_url, (self.PyCHAM_path + '/umansysprop'))
 		
 
-	if (self.prop_calc_path == 'UManSysProp'):
-		# point to umansysprop folder
-		sys.path.insert(1, (self.PyCHAM_path + '/umansysprop'))
-		from umansysprop import boiling_points
-		from umansysprop import vapour_pressures
-		from umansysprop import liquid_densities
-	if (self.prop_calc_path == 'AeroSysPropv0'):
-		# point to V0 of AeroSysProp folder
-		sys.path.insert(1, ('/Users/user/Library/CloudStorage/OneDrive-TheUniversityofManchester/GitHub/AeroSysProp_July2026/AeroSysProp-main'))
-		from aerosysprop.methods import boiling_points
-		from aerosysprop.methods import vapour_pressures
-		from aerosysprop.methods import liquid_densities
-	if (self.prop_calc_path == 'AeroSysPropv1'):
-		# point to V1 of AeroSysProp folder
-		sys.path.insert(1, ('/Users/user/Library/CloudStorage/OneDrive-TheUniversityofManchester/GitHub/AeroSysProp_July2026_updated/AeroSysProp-main'))
+	# if any of umansysprop or aerosysprop paths occur in path already, e.g.
+	# because PyCHAM has already done a simulation that past this point,
+	# then remove these paths
+	for sysi in sys.path:
+		if ('umansysprop' in sysi or 'aerosysprop' in sysi):
+			sys.path.remove(sysi)
+	print(self.prop_calc_path)
+	if (self.prop_calc_path == 'AeroSysProp'):
+		# point to aerosysprop folder
+		sys.path.insert(1, (self.PyCHAM_path + '/aerosysprop'))
 		from aerosysprop.methods import boiling_points
 		from aerosysprop.methods import vapour_pressures
 		from aerosysprop.methods import liquid_densities
@@ -416,11 +411,45 @@ def prop_calc(H2Oi, num_comp, vol_Comp,
 			self.nom_mass[0, i] = 4.*1.+0.*16.+1.*14.
 			continue
 
+		if ('VaPOrS' in self.HOMs_vp):
+			# get VaPOrS implementation of SIMPOL.1 vapour pressure at 
+			# experiment temperature (log10(atm))
+			load_path = str(self.HOMs_vp) # path
+			Psatnow = (np.load(load_path, allow_pickle=True))
+			Psatnow = Psatnow[i] # ready for allocation to self.Psat array below
+			# if an organic peroxy or alkoxy radical, for sensitivity test
+			# set vapour pressure to make volatile (log10(atm))
+			#if ('[' in self.rel_SMILES[i] and (self.rel_SMILES[i].count('C')+self.rel_SMILES[i].count('c')>0)):
+				# volatile radical option
+				#Psatnow = 10
+				# using ASP SIMPOL estimation
+				#Psatnow = ((vapour_pressures.simpol2(
+				#							self.mol_objects[i],
+				#							self.TEMP[tempt_cnt])))
+
+
+
+		if ('rbisa' in self.HOMs_vp):
+			# if an organic peroxy or alkoxy radical, which RBISA rejects, 
+			# use AeroSysProp implementation of EVAPORATION (log10(atm))
+			if ('[' in self.rel_SMILES[i] and (self.rel_SMILES[i].count('C')+self.rel_SMILES[i].count('c')>0)):
+				# ready for allocation to self.Psat array below (log10(atm))
+				Psatnow = ((vapour_pressures.evaporation3(
+							self.mol_objects[i],
+							self.TEMP[tempt_cnt])))
+				
+			# get RBISA implementation of EVAPORATION vapour pressure at 
+			# experiment temperature (log10(atm))
+			else:
+				load_path = str(self.HOMs_vp) # path
+				Psatnow = (np.load(load_path, allow_pickle=True))
+				Psatnow = Psatnow[i] # ready for allocation to self.Psat array below
+
 		# possibly use different method for vapour pressure 
-		# (log10(atm)) of HOMs
-		
+		# (log10(atm)) of HOMs compared to non-HOMs
+
 		# if HOMs component
-		if (self.ac_by_cs == 0): # if using SMILES
+		if (self.ac_by_cs == 0 and 'VaPOrS' not in self.HOMs_vp and 'rbisa' not in self.HOMs_vp): # if using SMILES
 			if (self.rel_SMILES[i].count('O') + 
 			self.rel_SMILES[i].count('o') >= 6):
 
@@ -467,7 +496,21 @@ def prop_calc(H2Oi, num_comp, vol_Comp,
 				if (self.HOMs_vp == 'EVAPORATION'):
 					if (self.pars_skip != 2):
 						# if EVAPORATION method wanted for HOMs
+						Psatnow = ((vapour_pressures.evaporation(
+							self.mol_objects[i],
+							self.TEMP[tempt_cnt])))
+
+				if (self.HOMs_vp == 'EVAPORATION2'):
+					if (self.pars_skip != 2):
+						# if EVAPORATION2 method wanted for HOMs
 						Psatnow = ((vapour_pressures.evaporation2(
+							self.mol_objects[i],
+							self.TEMP[tempt_cnt])))
+
+				if (self.HOMs_vp == 'EVAPORATION3'):
+					if (self.pars_skip != 2):
+						# if EVAPORATION3 method wanted for HOMs
+						Psatnow = ((vapour_pressures.evaporation3(
 							self.mol_objects[i],
 							self.TEMP[tempt_cnt])))
 
@@ -487,8 +530,13 @@ def prop_calc(H2Oi, num_comp, vol_Comp,
 						Psatnow = ((vapour_pressures.simpol(
 							self.mol_objects[i],
 							self.TEMP[tempt_cnt])))
-					
-					
+
+				if (self.HOMs_vp == 'SIMPOL2'):
+					if (self.pars_skip != 2):
+						# if SIMPOL2 method wanted for HOMs
+						Psatnow = ((vapour_pressures.simpol2(
+							self.mol_objects[i],
+							self.TEMP[tempt_cnt])))
 			
 			# vapour pressure (log10(atm)) (eq. 6 of Nannoolal 
 			# et al. (2008), with dB of 
@@ -505,10 +553,22 @@ def prop_calc(H2Oi, num_comp, vol_Comp,
 							self.TEMP[tempt_cnt], 
 							boiling_points.nannoolal(
 							self.mol_objects[i]))))
-			
+
 					if (self.nonHOMs_vp == 'EVAPORATION'):
 						# if EVAPORATION method wanted for nonHOMs
+						Psatnow = ((vapour_pressures.evaporation(
+							self.mol_objects[i],
+							self.TEMP[tempt_cnt])))
+					
+					if (self.nonHOMs_vp == 'EVAPORATION2'):
+						# if EVAPORATION2 method wanted for nonHOMs
 						Psatnow = ((vapour_pressures.evaporation2(
+							self.mol_objects[i],
+							self.TEMP[tempt_cnt])))
+						
+					if (self.nonHOMs_vp == 'EVAPORATION3'):
+						# if EVAPORATION3 method wanted for nonHOMs
+						Psatnow = ((vapour_pressures.evaporation3(
 							self.mol_objects[i],
 							self.TEMP[tempt_cnt])))
 
@@ -534,7 +594,14 @@ def prop_calc(H2Oi, num_comp, vol_Comp,
 							self.mol_objects[i],
 							self.TEMP[tempt_cnt])))
 
+					if (self.nonHOMs_vp == 'SIMPOL2'):
+						# if SIMPOL2 method wanted for nonHOMs
+						Psatnow = ((vapour_pressures.simpol2(
+							self.mol_objects[i],
+							self.TEMP[tempt_cnt])))
+
 		if (self.pars_skip != 2 and self.pars_skip != 3 and self.pars_skip != 4 and self.ac_by_cs == 0):
+			
 			try: # in case array
 				self.Psat[0, i] = Psatnow[0]
 			except: # in case float
@@ -547,7 +614,7 @@ def prop_calc(H2Oi, num_comp, vol_Comp,
 				except: # in case float
 					# note transfer to Pa is below
 					self.Psat_Pa_rec[i] = Psatnow
-			else: 
+			else: # get vapour pressures at 298.15 K for reference
 				if  (self.ac_by_cs == 0):
 					Psatnow = ((vapour_pressures.nannoolal(
 						self.mol_objects[i], 298.15,  
@@ -862,11 +929,11 @@ def prop_calc(H2Oi, num_comp, vol_Comp,
 		self.Psat_Pa[0, :] = self.Psat[0, :]
 		
 		# convert saturation vapour pressures from Pa to 
-		# # molecules/cm3 (air) using ideal
+		# # molecules/cm^3 (air) using ideal
 		# gas law, R has units cm3.Pa/K.mol (after multiplying by 1.e6)
 		self.Psat = self.Psat*(NA/((si.R*1.e6)*self.TEMP[tempt_cnt]))
 		
-		# remember Psat (# molecules/cm3) in case it is altered 
+		# remember Psat (# molecules/cm^3) in case it is altered 
 		# by user-defined inputs in partit_var.py
 		self.Psat_num_rec = np.zeros((self.Psat.shape))
 		self.Psat_num_rec[:, :] = self.Psat[:, :]

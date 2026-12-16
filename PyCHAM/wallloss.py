@@ -57,7 +57,7 @@ def wallloss(Pn, Cn, Gi, eta_ai, Dp, MW, Varr, sbn, nc, TEMP, t,
 	# Rader - flag of whether or not to use Rader and McMurry approach
 	# testf - flag of whether in testing mode or not (1 for one 0 for normal mode)
 	# p_char - average number of charges per particle (/particle)
-	# e_field - average electric field inside chamber (g.m/A.s3)
+	# e_field - average electric field inside chamber (g.m/A.s^3)
 	# num_asb - number of actual particle size bins
 	# self.C_p2w - concentration of components on the wall due to 
 	#	particle-wall loss, stacked by component first then by
@@ -95,7 +95,7 @@ def wallloss(Pn, Cn, Gi, eta_ai, Dp, MW, Varr, sbn, nc, TEMP, t,
 		
 		mass[ish, :] = ((Cn.reshape(sbn, nc)[ish, :]/Pn[ish, 0].reshape(-1, 1))/
 						si.N_A)*MW.reshape(1, nc)
-		# density of particles (g/m3)
+		# density of particles (g/m^3)
 		rho = np.ones((sbn))
 		rho[ish] = np.sum(mass[ish, :], 1)/Varr[ish]
 		

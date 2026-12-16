@@ -81,7 +81,7 @@ def ui_check(self):
 	# conditions (s)
 	# self.tot_time - total experiment time (s)
 	# self.RH - relative humidity (0-1)
-	# uman_up - marker for whether to update UManSysProp folder
+	# uman_up - marker for whether to update AeroSysProp folder
 	# self.light_stat - marker for whether lights on or off
 	# self.light_time - time that lights attain status
 	# injectt - times of instantaneous injections of gas-phase 
@@ -390,7 +390,7 @@ def ui_check(self):
 		err_mess = str('Error - the first time (seconds) through simulation at which a relative humidity time is given is not zero, which represents the start of the experiment, but the model requires the relative humidity at the start of the experiment, please refer to the notes on the rh and rht model variables in README.')
 		em_flag = 2 # error message flag for error
 	
-	# check on UManSysProp ---------------------------------------------------
+	# check on AeroSysProp ---------------------------------------------------
 
 	# note that whilst conditionally setting uman_up below is 
 	# required for this section to work, it does not
@@ -399,17 +399,17 @@ def ui_check(self):
 	# needs downloading even when the user hasn't specified this), 
 	# by mod_var_read
 
-	# for UManSysProp if no update requested, check that there 
-	# is an existing UManSysProp folder
+	# for AeroSysProp if no update requested, check that there 
+	# is an existing AeroSysProp folder
 	if (uman_up == 0): # check for existing umansysprop folder
 		# if no existing folder then force update
-		if not os.path.isdir(self.PyCHAM_path + '/umansysprop'):
+		if not os.path.isdir(self.PyCHAM_path + '/AeroSysProp'):
 			uman_up = 1
 	
 	if (uman_up == 1): # test whether UManSysProp can be updated
 		import urllib.request # module for checking internet connection
 		# function for testing internet connection
-		def connect(host='https://github.com/loftytopping/UManSysProp_public.git'):
+		def connect(host='https://github.com/environmental-ai-systems/AeroSysProp.git'):
 			try:
 				urllib.request.urlopen(host) #Python 3.x
 				return True
@@ -417,7 +417,7 @@ def ui_check(self):
 				return False
 		# test internet connection
 		if (connect() == False and em_flag < 2):
-			err_mess = str('Error - either user has requested cloning of UManSysProp via the model variables input file or no existing UManSysProp folder has been found, but connection to the page failed, possibly due to no internet connection (UManSysProp repository site: https://github.com/loftytopping/UManSysProp_public.git)')
+			err_mess = str('Error - either user has requested cloning of AeroSysProp via the model variables input file or no existing AeroSysProp folder has been found, but connection to the page failed, possibly due to no internet connection (AeroSysProp repository site: https://github.com/environmental-ai-systems/AeroSysProp.git)')
 			em_flag = 2
 	# ----------------------------------------------------------------------------
 	

@@ -39,7 +39,7 @@ def retr_out(self):
 	# self.dir_path - path of directory requested by the calling
 	# code to be looked at
 	# ---------------------------------------
-	
+
 	# name of file where experiment constants saved
 	fname = str(self.dir_path + '/model_and_component_constants')
 	
@@ -57,7 +57,7 @@ def retr_out(self):
 			self.l203a.setStyleSheet(0., '2px solid red', 0., 0.)
 			self.bd_pl = 1
 		return()
-
+	
 	# output format changed in version 4 of PyCHAM to accelerate 
 	# loading of results, therefore check which version saved 
 	# the results in question and treat accordingly

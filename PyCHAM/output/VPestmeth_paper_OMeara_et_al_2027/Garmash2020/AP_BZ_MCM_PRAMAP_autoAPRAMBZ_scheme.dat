@@ -7836,7 +7836,6 @@ CALL mcm_constants(time, temp, M, N2, O2, RO2, H2O)
 # fraction value in Table 1 of Molteni et al. 2018: https://doi.org/10.5194/acp-18-1909-2018
 #{884 } HO2 = : 3000. ;
 #{885 } OH = : 30000. ;
-# background reactivity for getting simulated reactivity in line with observed reactivity in
-# Garmash et al. 2020
+# background reactivity for agreement with the background reactivity of JPAC described in Schmitt 2018:  http://hdl.handle.net/2128/18478
 {884 } HO2 = : 0. ;
-{885 } OH = : 6.8 ;
+{885 } OH = : 3. ;
