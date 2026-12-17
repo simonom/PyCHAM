@@ -48,7 +48,7 @@
 # The seed dissociation constant for ammonium sulphate is tuned to give SOA
 # agreement with Roldin simulations, since ADCHEM had an unkown estimation of ammonium sulphate
 # dissociation
-res_file_name = /Users/user/Library/CloudStorage/OneDrive-TheUniversityofManchester/SOAPRA/papers/vapour_pressure_sensitivity/PyCHAM_outputs/Ehn2014/JPAC_apinene_seed_EVAPORATIONnew_mowalln
+res_file_name = JPAC_apinene_seed_EVAPORATIONnew_mowall
 chem_sch_name = /Users/user/Library/CloudStorage/OneDrive-TheUniversityofManchester/GitHub/PyCHAM/PyCHAM/output/VPestmeth_paper_OMeara_et_al_2027/Garmash2020/AP_BZ_MCM_PRAMAP_autoAPRAMBZ_scheme.dat
 xml_name = /Users/user/Library/CloudStorage/OneDrive-TheUniversityofManchester/GitHub/PyCHAM/PyCHAM/output/VPestmeth_paper_OMeara_et_al_2027/Garmash2020/MCM_PRAM_autoAPRAMfw_xml_corrected.xml
 total_model_time = 135000.0
