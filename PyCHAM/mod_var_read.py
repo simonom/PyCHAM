@@ -34,7 +34,7 @@ def mod_var_read(self):
 	# --------------------------------------------------
 	
 	def read(self):
-	
+		
 		err_mess = '' # initial (blank) error message
 
 		# prepare by opening existing model variables, ready for modification
@@ -108,7 +108,7 @@ def mod_var_read(self):
 						return()
 		else: # if using defaults
 			in_list = []
-
+		
 		# if parameters automatically supplied via the 
 		# automated_setup_and_call module
 		if (type(self.param_const) == dict and 
@@ -176,7 +176,7 @@ def mod_var_read(self):
 			# path to xml file
 			if (key == 'xml_name' and (value.strip())):
 				self.xml_name = str(value.strip())
-			
+				
 			# time step (s) for updating ODE initial 
 			# conditions
 			if (key == 'update_step' and (value.strip())): 
@@ -1312,7 +1312,7 @@ def mod_var_read(self):
 			pk.close() # close
 
 		return() # end function	
-		
+	
 	read(self) # call on function to read the model variables
 
 	return()

@@ -2525,7 +2525,7 @@ class PyCHAM(QWidget):
 				z_prt_coeff] = pickle.load(pk)
 				pk.close() # close pickle file
 			
-			# let check know this is a second call
+			# tell check that this is a second call
 			self.chck_num = 2
 			
 			# run another check on inputs - means any changes 
@@ -5243,14 +5243,10 @@ class PyCHAM(QWidget):
 		# note that default model variables are already set 
 		# before autorun function called
 
-		# get the string for checking on change in chemistry
-		wo_str = self.param_const['wo_str']
-
 		ri = 0 # count on simulations
 
-		# loop through simulations
-		for inname in self.param_const['mod_var_name']:
-			
+		for simn in self.param_const['mod_var_name']:
+	
 			# default variables for all required input model 
 			# variables -------------------------
 			[y0, siz_stru, num_sb, 
@@ -5266,7 +5262,7 @@ class PyCHAM(QWidget):
 			self] = def_mod_var.def_mod_var(0, self)
 
 			# store model variable name
-			self.inname = inname
+			self.inname = simn
 			
 			# get index of final /
 			file_name_indx = -1*self.inname[::-1].index('/')
@@ -5275,43 +5271,29 @@ class PyCHAM(QWidget):
 
 			# establish parameters provided by user by calling mod_var_read
 			mod_var_read.mod_var_read(self)
-
+			
 			# set labels for chemical scheme file, xml file 
 			# and model variable file
 			self.l3.setText(str('Chemical scheme: ' + self.sch_name))
 			self.l5.setText(str('XML: ' + self.xml_name))
 			self.l7.setText(str('Model variables: ' + self.inname))
-
+			
 			self.btch_str = (str(str(1.)+'.\n' + self.sch_name + 
 			'\n' + self.xml_name + '\n' + self.inname + '\n'))
-			
-			# start by assuming pars_skip does not need to be
-			# forced to zero
-			self.pars_skip_forcetozero = 0
 
-			# if past the first simulation
-			if (inname != self.param_const['mod_var_name'][0]):
-				
-				# check whether chemistry has changed and therefore
-				# can't skip parsing the reactions
-				if (wo_str in sim_name0 and 
-					wo_str not in file_name):
-					print('new chemistry')
-					self.pars_skip_forcetozero = 1
-				if (wo_str not in sim_name0 
-					and wo_str in file_name):
-					print('new chemistry')
-					self.pars_skip_forcetozero = 1
+			# assume chemical scheme needs parsing
+			self.pars_skip_forcetozero = 1
 			
 			# run simulation
 			self.on_click81sing() # run simulation
 			print('completed ', file_name, ri)
 			# remember this name
 			sim_name0 = file_name
+			# remember chemical scheme
+			sch_name0 = self.sch_name
 			# pause
 			time.sleep(0.5)
 			ri += 1 # count on simulations
-
 
 		return() # end of autorun function
 

@@ -395,7 +395,7 @@ def ui_check(self):
 	# note that whilst conditionally setting uman_up below is 
 	# required for this section to work, it does not
 	# change the input to the model, rather this is done, if 
-	# needed (and it's needed when umansysprop 
+	# needed (and it's needed when AeroSysProp 
 	# needs downloading even when the user hasn't specified this), 
 	# by mod_var_read
 
@@ -417,7 +417,13 @@ def ui_check(self):
 				return False
 		# test internet connection
 		if (connect() == False and em_flag < 2):
-			err_mess = str('Error - either user has requested cloning of AeroSysProp via the model variables input file or no existing AeroSysProp folder has been found, but connection to the page failed, possibly due to no internet connection (AeroSysProp repository site: https://github.com/environmental-ai-systems/AeroSysProp.git)')
+			err_mess = str('Error - either user has requested cloning of ' +
+			               'AeroSysProp via the model variables input ' +
+						   'file or no existing AeroSysProp folder has ' +
+						   'been found, but connection to the page ' +
+						   'failed, possibly due to no internet ' +
+						   'connection (AeroSysProp repository site: ' +
+						   'https://github.com/environmental-ai-systems/AeroSysProp.git)')
 			em_flag = 2
 	# ----------------------------------------------------------------------------
 	

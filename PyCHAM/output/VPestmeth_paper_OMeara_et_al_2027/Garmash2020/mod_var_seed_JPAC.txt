@@ -14,13 +14,13 @@
 # OH background reactivity in the chemical scheme file, Fig 6 of Garmash shows 
 # the mass concentration of ammonium sulphate (seed particle), which was used to tune 
 # pconc here. See notes below about single and double charging of seed particles
-res_file_name = JPAC_benzene_seed_EVAPORATIONold_mowall
+res_file_name = JPAC_benzene_seed_EVAPORATIONnew_mowall
 chem_sch_name = AP_BZ_MCM_PRAMAP_autoAPRAMBZ_scheme.dat
 xml_name = /Users/user/Library/CloudStorage/OneDrive-TheUniversityofManchester/GitHub/PyCHAM/PyCHAM/output/VPestmeth_paper_OMeara_et_al_2027/Garmash2020/MCM_PRAM_autoAPRAMfw_xml_corrected.xml
 total_model_time = 7.2e4
 update_step = 3.6e2
 recording_time_step = 1.8e3
-temperature = 287.35
+temperature = 287.35 
 tempt = 0.
 p_init = 101325.0
 rh = 0.65
@@ -52,9 +52,9 @@ mass_trans_coeff = (1./75.)*(D_ig/D_C10H16O8iso1)
 eff_abs_wall_massC = 1.e-2
 chem_scheme_markers = {, RO2, +, C(ind_, ), , &, , , :, }, ;, 
 # set the vapour pressure estimation method for nonHOMs
-nonHOMs_vp_method = EVAPORATION2
+nonHOMs_vp_method = EVAPORATION3
 # set the vapour pressure estimation method for HOMs
-HOMs_vp_method = EVAPORATION2
+HOMs_vp_method = EVAPORATION3
 # particle section
 number_size_bins = 6
 seed_name = core

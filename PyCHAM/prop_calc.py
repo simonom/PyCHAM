@@ -41,7 +41,7 @@ import group_indices
 from rdkit.Chem import rdMolDescriptors
 
 def prop_calc(H2Oi, num_comp, vol_Comp, 
-		volP, testf, corei, umansysprop_update, 
+		volP, testf, corei, uman_up, 
 		core_dens,
 		ode_gen_flag, nuci, dens_comp, dens,
 		y_mw, tempt_cnt, self):
@@ -57,7 +57,7 @@ def prop_calc(H2Oi, num_comp, vol_Comp,
 	# 			that have vapour pressures manually set in volP
 	# testf - flag for whether in normal mode (0) or testing mode (1)
 	# corei - index of seed particle component
-	# umansysprop_update - marker for cloning UManSysProp so that 		
+	# uman_up - marker for cloning AeroSysProp so that 		
 	#	the latest version is used
 	# core_dens - density of core material (g/cm^3 
 	#	(liquid/solid density))
@@ -166,11 +166,11 @@ def prop_calc(H2Oi, num_comp, vol_Comp,
 	cwd = os.getcwd() # address of current working directory
 	
 	# if update required, note this update flag is set when model variables are checked
-	if (umansysprop_update == 1):
-		# download latest version of umansysprop
+	if (uman_up == 1):
+		# download latest version of AeroSysProp
 		
 		# check if there is an existing umansysprop folder
-		if os.path.isdir(self.PyCHAM_path + '/umansysprop'): 
+		if os.path.isdir(self.PyCHAM_path + '/aerosysprop'): 
 			def handleRemoveReadonly(func, path, exc):
 				excvalue = exc[1]
 				if not os.access(path, os.W_OK):
@@ -181,20 +181,19 @@ def prop_calc(H2Oi, num_comp, vol_Comp,
 					raise
 			# remove existing folder, on error will change permission of 
 			# directory if needed
-			shutil.rmtree(self.PyCHAM_path + '/umansysprop', 
+			shutil.rmtree(self.PyCHAM_path + '/aerosysprop', 
 				ignore_errors=False, onerror=handleRemoveReadonly)
 		
-		git_url = 'https://github.com/loftytopping/UManSysProp_public.git'
-		Repo.clone_from(git_url, (self.PyCHAM_path + '/umansysprop'))
+		git_url = 'https://github.com/environmental-ai-systems/AeroSysProp.git'
+		Repo.clone_from(git_url, (self.PyCHAM_path + '/aerosysprop'))
 		
-
-	# if any of umansysprop or aerosysprop paths occur in path already, e.g.
+	# if aerosysprop paths occur in path already, e.g.
 	# because PyCHAM has already done a simulation that past this point,
 	# then remove these paths
 	for sysi in sys.path:
-		if ('umansysprop' in sysi or 'aerosysprop' in sysi):
+		if ('aerosysprop' in sysi):
 			sys.path.remove(sysi)
-	print(self.prop_calc_path)
+	
 	if (self.prop_calc_path == 'AeroSysProp'):
 		# point to aerosysprop folder
 		sys.path.insert(1, (self.PyCHAM_path + '/aerosysprop'))

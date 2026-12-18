@@ -1,5 +1,5 @@
-'''code to automatically select PyCHAM inputs from INGENIOUS 
-data, and call PyCHAM. Note that model variable files are 
+'''code to automatically select PyCHAM inputs, 
+and call PyCHAM. Note that model variable files are 
 created by mod_var_setup.py in OneDrive/SOAPRA/EMEP'''
 
 def autorun(): # define function
@@ -13,7 +13,9 @@ def autorun(): # define function
 	# get operating system
 	if 'Darwin' in platform.system() or 'Linux' in platform.system():
 		pj = '/'
-		PyCHAM_path = '/Users/user/Documents/GitHub/PyCHAM/PyCHAM'
+		PyCHAM_path = '/Users/user/Library/CloudStorage/OneDrive-TheUniversityofManchester/GitHub/PyCHAM/PyCHAM'
+		# the directory with inputs
+		directory = '/Users/user/Desktop/Singapore_inputs'
 	if 'Win' in platform.system():
 		pj = '\\'
 		PyCHAM_path = 'C:\\Users\\Psymo\\Desktop\\PyCHAM\\PyCHAM\\PyCHAM'
@@ -29,10 +31,13 @@ def autorun(): # define function
 	# simulation type
 	param_const['sim_type'] = 'standard_call'
 
+	# prepare to hold model variables file
+	param_const['mod_var_name']= []
+
 	# loop through model runs
 	for runi in os.listdir(directory):
-	
-		if ('mod_var' in (runi)):
+		
+		if ('var' in (runi)):
 
 			# get the name of folder to save results to
 			mod_var_path = str(directory + pj + runi)
@@ -46,26 +51,26 @@ def autorun(): # define function
 					rfn = listi[listi.index('=')+1::]
 					break # break out of list loop
 
-			# continue onto next simulation if results 
+			# get the model variables file
+			param_const['mod_var_name'].append(mod_var_path)
+			print('path to model variable file to be considered: ', mod_var_path)
+
+			# share warning if results folder
 			# already exist
 			if (os.path.isdir(rfn)):
-				break 			
+				print('Warning: results file already exists and will be overwritten when simulation completes')			
 
-			# get the model variables file
-			param_const['mod_var_name'] = mod_var_path
-			print(mod_var_path)
-			# call PyCHAM
-			# ensure gui module can be seen
-			sys.path.append(PyCHAM_path)
+	# call PyCHAM
+	# ensure gui module can be seen
+	sys.path.append(PyCHAM_path)
+	
+	import gui
+	app = QApplication(sys.argv)
+
+	ex = gui.PyCHAM(param_const)
+
+	sys.exit() # fully disconnect from QApplication
 			
-			import gui
-			app = QApplication(sys.argv)
-
-			ex = gui.PyCHAM(param_const)
-		
-			sys.exit() # fully disconnect from QApplication
-			print(str('completed ' + str(runi)))
-
 	return() # end function
 
 autorun() # call function

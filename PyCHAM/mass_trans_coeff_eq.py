@@ -21,7 +21,7 @@
 ##################################################################
 '''solution of the mass transfer coefficient for components to surfaces'''
 # module to estimate mass transfer coefficient for components to surface, generated in mod_var_read and called from both partit_var_prep and cham_up
-# File Created at 2026-12-16 16:12:17.802247
+# File Created at 2026-12-18 16:45:32.525229
 
 # function for mass transfer coefficient
 def mtc(DStar_org, TEMP, num_comp, kwn, self):
